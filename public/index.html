@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CI/CD Dashboard | Jenkins</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            animation: fadeUp 1s ease;
+        }
+
+        /* Header */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #00ff9d, #00c853);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #002b1b;
+            font-weight: 500;
+        }
+
+        /* Status Card */
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .status-title {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .status-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #7CFF9E;
+        }
+
+        .pulse {
+            width: 10px;
+            height: 10px;
+            background: #7CFF9E;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Progress Bar */
+
+        .progress {
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 85%;
+            height: 100%;
+            background: linear-gradient(135deg, #00ff9d, #00c853);
+            animation: load 2s ease;
+        }
+
+        /* Info Grid */
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Button */
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            border: none;
+            color: white;
+            padding: 14px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 87, 34, 0.6);
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* Animations */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: .4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: .4;
+            }
+        }
+
+        @keyframes load {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 85%;
+            }
+        }
+
+        @media(max-width:480px) {
+            .dashboard {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>🚀 Jenkins Pipeline</h1>
+            <div class="badge">LIVE</div>
+        </div>
+
+        <!-- Status -->
+        <div class="status-card">
+
+            <div class="status-title">Current Status</div>
+
+            <div class="status-main">
+                <div class="pulse"></div>
+                Running Successfully
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+        </div>
+
+        <!-- Info -->
+        <div class="info">
+
+            <div class="info-box">
+                <i class="fa-brands fa-node-js"></i>
+                Node.js + Express
+            </div>
+
+            <div class="info-box">
+                <i class="fa-brands fa-docker"></i>
+                Docker
+            </div>
+
+            <div class="info-box">
+                <i class="fa-solid fa-gears"></i>
+                Jenkins CI/CD
+            </div>
+
+            <div class="info-box">
+                <i class="fa-solid fa-cloud"></i>
+                Cloud Hosting
+            </div>
+
+        </div>
+
+        <!-- Button -->
+        <button onclick="checkStatus()">
+            <i class="fa-solid fa-circle-check"></i>
+            Check Pipeline
+        </button>
+
+        <!-- Footer -->
+        <footer>
+            © 2026 | DevOps Dashboard 🚀
+        </footer>
+
+    </div>
+
+    <script>
+        function checkStatus() {
+            alert("✅ Jenkins Pipeline is Running Perfectly!");
+        }
+    </script>
+
+</body>
+
+</html>
