@@ -1,5 +1,9 @@
 pipeline {
-    agent any
+    agent {
+        label 'agent-abc'
+    }
+
+
 
     environment {
         // Docker Image Info (Local)
